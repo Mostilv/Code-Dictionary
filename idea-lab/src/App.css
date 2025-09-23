@@ -1,0 +1,40 @@
+﻿.app-shell {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.app-header {
+  background: #ffffff;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.app-title {
+  margin: 0 !important;
+}
+
+.app-content {
+  padding: 24px 32px 48px;
+}
+
+.app-tabs {
+  background: #ffffff;
+  padding: 0 16px;
+  border-radius: 12px 12px 0 0;
+}
+
+.app-page-container {
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+  min-height: 420px;
+}
+
+.app-page-container > *:first-child {
+  margin-top: 0;
+}
