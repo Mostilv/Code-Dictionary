@@ -1,8 +1,8 @@
-﻿import { BulbOutlined, RocketOutlined } from '@ant-design/icons'
+import { BulbOutlined, RocketOutlined } from '@ant-design/icons'
 import { Card, Col, Divider, List, Row, Space, Tag, Typography } from 'antd'
 import type { FC } from 'react'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'Welcome',
   order: 1,
   description: '快速了解如何在 Idea Lab 中创建和预览你的实验页面。',
@@ -104,3 +104,6 @@ const Welcome: FC = () => {
 }
 
 export default Welcome
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }

@@ -1,9 +1,9 @@
-import { Card, List, Space, Tabs, Tag, Typography, Row, Col, Button, Input, Select, Spin, Alert, Progress, Divider } from 'antd'
+import { Card, List, Space, Tabs, Tag, Typography, Row, Col, Button, Input, Select, Spin, Alert, Divider } from 'antd'
 import type { CSSProperties, FC } from 'react'
 import type { TabsProps } from 'antd'
 import { useState, useEffect, useMemo, useCallback, useReducer, useContext, createContext, useTransition, useDeferredValue, Suspense, lazy, memo, Profiler } from 'react'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'React Lab',
   order: 7,
   description: '涵盖 React 18 核心语法、Hooks 体系、路由与状态管理的模块化教学。',
@@ -438,7 +438,7 @@ const TransitionDemo: FC = () => {
         suffix={isPending ? <Spin size="small" /> : null}
       />
       <Typography.Text type="secondary">
-        搜索状态: {isPending ? '计算中...' : '完成'}
+        搜索状态: {isPending ? '计算中...' : '完成'} | 当前查询: "{query}"
       </Typography.Text>
       <List
         size="small"
@@ -1104,6 +1104,9 @@ const ReactLab: FC = () => {
 }
 
 export default ReactLab
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }
 
 
 

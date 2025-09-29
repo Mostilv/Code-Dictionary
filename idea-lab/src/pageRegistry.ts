@@ -1,4 +1,4 @@
-﻿import type { ComponentType } from 'react'
+import type { ComponentType } from 'react'
 
 export interface PageMeta {
   title?: string
@@ -65,7 +65,7 @@ export default appPages
 function toRouteSegment(segment: string): string {
   return segment
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/[^a-zA-Z0-9\-]+/g, '-')
+    .replace(/[^a-zA-Z0-9-]+/g, '-')
     .replace(/-{2,}/g, '-')
     .replace(/^-|-$/g, '')
     .toLowerCase()

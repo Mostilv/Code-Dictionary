@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'Three.js Lab',
   order: 22,
   description: '逐块拆解 Three.js 场景、几何、动画、交互与性能调优的完整知识图谱。',
@@ -642,7 +642,6 @@ const EnvironmentDemo: FC = () => {
 
     // 创建环境贴图
     const pmremGenerator = new THREE.PMREMGenerator(renderer)
-    const cubeTextureLoader = new THREE.CubeTextureLoader()
     
     // 使用简单的颜色作为环境贴图
     const envTexture = pmremGenerator.fromScene(new THREE.Scene()).texture
@@ -1487,7 +1486,7 @@ const sections: Section[] = [
           'const transform = new TransformControls(camera, renderer.domElement)',
           'transform.attach(cube)',
           'scene.add(transform)',
-          'transform.addEventListener("dragging-changed", (event) => {',
+          'transform.addEventListener("dragging-changed", (event: { value: boolean }) => {',
           '  controls.enabled = !event.value',
           '})',
         ].join('\n'),
@@ -1644,4 +1643,7 @@ const ThreeJSLab: FC = () => {
 }
 
 export default ThreeJSLab
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }
 

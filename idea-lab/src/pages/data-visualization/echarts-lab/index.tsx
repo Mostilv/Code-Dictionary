@@ -1,9 +1,9 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import ReactECharts from 'echarts-for-react'
 import { Card, Col, Row, Segmented, Space, Typography } from 'antd'
 import type { FC } from 'react'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'ECharts Demo',
   order: 10,
   description: '快速尝试 ECharts 配置并实时预览效果。',
@@ -85,3 +85,6 @@ const EChartsLab: FC = () => {
 }
 
 export default EChartsLab
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }

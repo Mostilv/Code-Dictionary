@@ -1,9 +1,9 @@
-import { Card, List, Space, Tabs, Tag, Typography, Row, Col, Button, Input, Select, Alert, Spin, Progress, Divider, Switch, Form, Checkbox, Radio } from 'antd'
+import { Card, List, Space, Tabs, Tag, Typography, Row, Col, Button, Input, Select, Alert, Spin, Form, Checkbox, Radio } from 'antd'
 import type { CSSProperties, FC } from 'react'
 import type { TabsProps } from 'antd'
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { useState, useCallback } from 'react'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'TypeScript Lab',
   order: 5,
   description: '按模块梳理 TypeScript 核心语法与常见用法，配合示例快速查阅。',
@@ -717,10 +717,11 @@ const DiscriminatedUnionDemo: FC = () => {
       case 'rect':
         setArea(width * height)
         break
-      default:
+      default: {
         // 穷尽检查：如果添加新的 shape 类型但忘记处理，TypeScript 会报错
         const exhaustive: never = shape
         throw new Error(`未处理的形状类型: ${exhaustive}`)
+      }
     }
   }
 
@@ -953,7 +954,7 @@ const TsConfigDemo: FC = () => {
     types: ['vite/client']
   })
 
-  const updateConfig = (key: string, value: any) => {
+  const updateConfig = (key: string, value: string | boolean | string[]) => {
     setConfig(prev => ({ ...prev, [key]: value }))
   }
 
@@ -1387,7 +1388,7 @@ const sections: Section[] = [
         snippet: [
           'declare global {',
           '  interface Window {',
-          '    gtag: (command: string, ...args: any[]) => void',
+          '    gtag: (command: string, ...args: unknown[]) => void',
           '  }',
           '}',
         ].join('\n'),
@@ -1445,7 +1446,7 @@ const sections: Section[] = [
         description: '参数装饰器配合 reflect-metadata 可实现依赖注入、参数校验等高级功能。',
         keywords: ['parameter decorator', 'reflect-metadata'],
         snippet: [
-          'function validate(target: any, key: string, index: number) {',
+          'function validate(target: object, key: string, index: number) {',
           '  const types = Reflect.getMetadata("design:paramtypes", target, key)',
           '  console.log(`Parameter ${index} type:`, types[index])',
           '}',
@@ -1558,4 +1559,7 @@ const TypeScriptLab: FC = () => {
 }
 
 export default TypeScriptLab
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }
 

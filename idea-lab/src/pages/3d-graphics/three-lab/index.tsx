@@ -1,9 +1,9 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { Card, Space, Typography } from 'antd'
 import type { FC } from 'react'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'Three.js Demo',
   order: 20,
   description: '一个最小的 Three.js 旋转立方体示例，可作为 3D 试验的起点。',
@@ -105,3 +105,6 @@ const ThreeLab: FC = () => {
 }
 
 export default ThreeLab
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }

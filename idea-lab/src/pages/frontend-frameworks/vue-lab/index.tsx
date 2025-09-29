@@ -1,9 +1,9 @@
-import { Card, List, Space, Tabs, Tag, Typography, Row, Col, Button, Input, Checkbox, Select, Alert, Spin, Progress, Divider, Switch } from 'antd'
+import { Card, List, Space, Tabs, Tag, Typography, Row, Col, Button, Input, Checkbox, Select, Alert, Spin, Divider, Switch } from 'antd'
 import type { CSSProperties, FC } from 'react'
 import type { TabsProps } from 'antd'
 import { useState, useMemo, useEffect, useCallback } from 'react'
 
-export const pageMeta = {
+const pageMeta = {
   title: 'Vue Lab',
   order: 6,
   description: '聚焦 Vue 3 组合式 API、组件通信到工程化配置的系统教学。',
@@ -117,49 +117,7 @@ const VueComputedDemo: FC = () => {
   )
 }
 
-const VueWatchDemo: FC = () => {
-  const [count, setCount] = useState(0)
-  const [logs, setLogs] = useState<string[]>([])
 
-  // 模拟Vue的watch效果
-  useState(() => {
-    setLogs(prev => [...prev, `初始值: ${count}`])
-  })
-
-  const increment = () => {
-    const newCount = count + 1
-    setCount(newCount)
-    setLogs(prev => [...prev, `count变化: ${count} -> ${newCount}`])
-  }
-
-  const reset = () => {
-    setCount(0)
-    setLogs(prev => [...prev, `count重置: ${count} -> 0`])
-  }
-
-  return (
-    <Space direction="vertical" style={{ width: '100%' }}>
-      <Typography.Text strong>Vue侦听器演示：</Typography.Text>
-      <Card size="small">
-        <Space direction="vertical" style={{ width: '100%' }}>
-          <Typography.Text>当前值: {count}</Typography.Text>
-          <Space>
-            <Button onClick={increment} size="small">+1</Button>
-            <Button onClick={reset} size="small">重置</Button>
-          </Space>
-          <div style={{ maxHeight: 100, overflow: 'auto', backgroundColor: '#f7f7f7', padding: 8, borderRadius: 4 }}>
-            <Typography.Text strong>侦听日志:</Typography.Text>
-            {logs.slice(-5).map((log, index) => (
-              <div key={index} style={{ fontSize: 12, fontFamily: 'monospace' }}>
-                {log}
-              </div>
-            ))}
-          </div>
-        </Space>
-      </Card>
-    </Space>
-  )
-}
 
 // 创建应用演示
 const VueAppDemo: FC = () => {
@@ -244,7 +202,7 @@ const VueFormDemo: FC = () => {
     status: 'draft'
   })
 
-  const updateField = (field: string, value: any) => {
+  const updateField = (field: string, value: string | number) => {
     setForm(prev => ({ ...prev, [field]: value }))
   }
 
@@ -325,7 +283,7 @@ const VueReactivityDemo: FC = () => {
 
 // 浅层响应演示
 const VueShallowDemo: FC = () => {
-  const [chart, setChart] = useState<any>(null)
+  const [chart, setChart] = useState<{ type: string; data: number[] } | null>(null)
   const [debounced, setDebounced] = useState('')
   const [input, setInput] = useState('')
 
@@ -511,11 +469,11 @@ const VueInjectDemo: FC = () => {
 
 // 可复用逻辑演示
 const VueComposableDemo: FC = () => {
-  const [data, setData] = useState<any>(null)
+  const [data, setData] = useState<{ message: string; timestamp: number } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
-  const useFetch = async (url: string) => {
+  const fetchData = async (url: string) => {
     setLoading(true)
     setError(null)
     try {
@@ -524,7 +482,7 @@ const VueComposableDemo: FC = () => {
       if (Math.random() > 0.7) {
         throw new Error('网络错误')
       }
-      setData({ message: '数据获取成功', timestamp: Date.now() })
+      setData({ message: `数据获取成功 (${url})`, timestamp: Date.now() })
     } catch (err) {
       setError((err as Error).message)
     } finally {
@@ -534,7 +492,7 @@ const VueComposableDemo: FC = () => {
 
   return (
     <Space direction="vertical" style={{ width: '100%' }}>
-      <Button onClick={() => useFetch('/api/data')} loading={loading}>
+      <Button onClick={() => fetchData('/api/data')} loading={loading}>
         获取数据 (useFetch)
       </Button>
       {loading && <Spin />}
@@ -638,7 +596,7 @@ const VueRouterDemo: FC = () => {
 
 // Pinia Store演示
 const VuePiniaDemo: FC = () => {
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<{ name: string; id: number; email: string } | null>(null)
   const [loading, setLoading] = useState(false)
 
   const isLogin = useMemo(() => Boolean(profile), [profile])
@@ -1274,7 +1232,7 @@ const sections: Section[] = [
           'export default defineConfig({',
           '  plugins: [vue()],',
           '  resolve: { alias: { "@": "/src" } },',
-          '  css: { preprocessorOptions: { scss: { additionalData: "@use \"@/styles/_variables.scss\";" } } },',
+          '  css: { preprocessorOptions: { scss: { additionalData: "@use "@/styles/_variables.scss";" } } },',
           '})',
         ].join('\n'),
         demoComponent: VueViteDemo,
@@ -1417,6 +1375,9 @@ const VueLab: FC = () => {
 }
 
 export default VueLab
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { pageMeta }
 
 
 
