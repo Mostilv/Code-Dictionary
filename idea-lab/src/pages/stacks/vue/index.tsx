@@ -1,4 +1,4 @@
-﻿import { Card, Col, List, Row, Space, Tag, Typography } from 'antd'
+import { Card, Col, List, Row, Space, Tag, Typography } from 'antd'
 import type { CSSProperties, FC, ReactNode } from 'react'
 
 const pageMeta = {
@@ -112,7 +112,7 @@ const sections: TopicSection[] = [
         ].join('\n'),
         example: (
           <Typography.Paragraph style={{ margin: 0 }}>
-            模板中读取 <Typography.Text code>{{ totalPrice }}</Typography.Text> 时无需手动 memo，性能与语义兼顾。
+            模板中读取 <Typography.Text code>{`{{ totalPrice }}`}</Typography.Text> 时无需手动 memo，性能与语义兼顾。
           </Typography.Paragraph>
         ),
       },
