@@ -550,7 +550,7 @@ const TestingDemo: FC = () => {
       { name: 'Form validation works', status: Math.random() > 0.3 ? 'pass' : 'fail' }
     ] as const
     
-    setTestResults(tests)
+    setTestResults([...tests])
   }
 
   return (
@@ -591,7 +591,7 @@ const ESLintDemo: FC = () => {
       { rule: 'react-refresh/only-export-components', message: '组件导出规范', severity: 'warning' }
     ] as const
     
-    setLintResults(results)
+    setLintResults([...results])
   }
 
   return (

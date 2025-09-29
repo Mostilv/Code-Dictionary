@@ -253,9 +253,9 @@ const VueReactivityDemo: FC = () => {
   }
 
   const setUser = () => {
-    setState(prev => ({ 
+    setState(prev => ({
       ...prev, 
-      user: prev.user ? null : { name: 'Vue User', id: 1 }
+      user: prev.user ? null : ({ name: 'Vue User', id: 1 } as any)
     }))
   }
 
@@ -275,7 +275,7 @@ const VueReactivityDemo: FC = () => {
         </Button>
       </Space>
       <Typography.Text type="secondary">
-        状态 (reactive): loading={String(state.loading)}, user={state.user?.name || 'null'}
+        状态 (reactive): loading={String(state.loading)}, user={(state.user as { name: string } | null)?.name || 'null'}
       </Typography.Text>
     </Space>
   )
@@ -632,9 +632,9 @@ const VuePiniaDemo: FC = () => {
         <Card size="small">
           <Typography.Text strong>用户信息:</Typography.Text>
           <div style={{ marginTop: 8 }}>
-            <div>姓名: {profile.name}</div>
-            <div>邮箱: {profile.email}</div>
-            <div>ID: {profile.id}</div>
+            <div>姓名: {profile?.name}</div>
+            <div>邮箱: {profile?.email}</div>
+            <div>ID: {profile?.id}</div>
           </div>
         </Card>
       )}
@@ -762,7 +762,7 @@ const VueTestingDemo: FC = () => {
       { name: 'Emits work as expected', status: Math.random() > 0.3 ? 'pass' : 'fail' }
     ] as const
     
-    setTestResults(tests)
+    setTestResults([...tests])
   }
 
   return (

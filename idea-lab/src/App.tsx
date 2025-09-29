@@ -31,9 +31,9 @@ function App() {
       <Layout className="app-shell">
         <Header className="app-header">
           <Typography.Title level={3} className="app-title">
-            Idea Lab
+            星辰智识馆
           </Typography.Title>
-          <Typography.Text type="secondary">Drop pages under src/pages/*/index.tsx and they appear here automatically.</Typography.Text>
+          <Typography.Text type="secondary">沉浸式掌握前端技术栈的案例与笔记。</Typography.Text>
         </Header>
         <Content className="app-content">
           {pages.length > 0 ? (
@@ -81,3 +81,5 @@ export default App
 function normalisePath(path: string): string {
   return path.replace(/\\+/g, '/').replace(/\/+$/, '') || '/'
 }
+
+
